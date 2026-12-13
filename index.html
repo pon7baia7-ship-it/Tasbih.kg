@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Tasbih.kg — электронные чётки</title>
+<meta name="claude:search" content="Электронные чётки (теспе, тасбих) для зикра. Вверху дуга с бусинами на нити: при каждом нажатии бусины скользят, как на настоящих чётках. Внизу большая овальная кнопка для счёта. Можно выбрать фразу — Субханаллах, Альхамдулиллах, Аллаху акбар и другие — и цель 33, 99, 100 или без цели. Бусины можно листать пальцем, есть вибрация и тихий щелчок. Счёт сохраняется в браузере. Зелёная тема, светлая и тёмная.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{--bg:#dfe7e1;--ink:#16332a;--muted:#587266;--bead:#c98a2b;--bead-off:#b7c7bc;--btn:#16332a;--btn-ink:#f4f1e8;--chip:#cddbd2;--glow:#e8b45a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e231d;--ink:#eee9da;--muted:#94ab9f;--bead:#e0a042;--bead-off:#244137;--btn:#eee9da;--btn-ink:#0e231d;--chip:#1a362d;--glow:#e0a042;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e231d;--ink:#eee9da;--muted:#94ab9f;--bead:#e0a042;--bead-off:#244137;--btn:#eee9da;--btn-ink:#0e231d;--chip:#1a362d;--glow:#e0a042;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;min-height:100%;display:flex;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+main{width:100%;max-width:440px;margin:auto;padding:12px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.brand{align-self:flex-start;font-weight:600;font-size:20px;letter-spacing:.01em}
+.top{position:relative;width:calc(100% + 36px);margin:0 -18px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.top svg{display:block;width:100%;height:auto}
+.top svg.done{animation:glow .8s ease-out}
+@keyframes glow{0%{filter:drop-shadow(0 0 0 var(--glow))}35%{filter:drop-shadow(0 0 16px var(--glow))}100%{filter:drop-shadow(0 0 0 var(--glow))}}
+#loop{transform-origin:200px 340px;transition:transform .34s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#loop.snap{transition:none}
+.phrase{position:absolute;left:12%;right:12%;top:40%;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;pointer-events:none}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:38px;line-height:1.3}
+.ru{font-size:18px;font-weight:600}
+.tr{font-size:13px;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--bead);outline-offset:3px}
+.btnwrap{width:min(72vw,290px);height:clamp(210px,36vh,300px);padding:6px;border-radius:50%;background:conic-gradient(var(--bead) calc(var(--p)*1turn),var(--bead-off) 0);transition:--p .3s ease-out}
+#tap{width:100%;height:100%;border:0;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);transition:transform .08s}
+#tap:active{transform:scale(.965)}
+#n{font-size:clamp(60px,20vw,90px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.of{font-size:15px;opacity:.7}
+.chip{flex:none;border:0;background:var(--chip);border-radius:999px;padding:9px 15px;font-size:15px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tg{display:flex;gap:8px}
+.tg .chip{min-width:54px;text-align:center}
+.dh{display:flex;gap:8px;width:100%;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.dh::-webkit-scrollbar{display:none}
+.stat{width:100%;display:flex;justify-content:space-between;margin:0;font-size:15px;color:var(--muted)}
+.stat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.act{display:flex;gap:8px;width:100%}
+.act button{flex:1;border:1.5px solid var(--muted);background:transparent;border-radius:12px;padding:11px 6px;font-size:14px;font-weight:500}
+.act button.warn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act button[aria-pressed="true"]{background:var(--chip);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.top svg.done{animation:none}#tap{transition:none}#loop,.btnwrap{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Tasbih.kg</div>
+  <section class="top">
+    <svg id="ring" viewBox="0 0 400 190" aria-hidden="true"></svg>
+    <div class="phrase">
+      <div class="ar" id="ar" lang="ar" dir="rtl"></div>
+      <div class="ru" id="ru"></div>
+      <div class="tr" id="tr"></div>
+    </div>
+  </section>
+  <div class="btnwrap" id="wrap">
+    <button id="tap" type="button" aria-label="Нажать, чтобы добавить один"><span id="n">0</span><span class="of" id="of"></span></button>
+  </div>
+  <div class="tg" id="tg" role="group" aria-label="Цель"></div>
+  <nav class="dh" id="dh" aria-label="Зикр"></nav>
+  <p class="stat"><span>Кругов: <b id="r">0</b></span><span>Всего: <b id="t">0</b></span></p>
+  <div class="act">
+    <button type="button" id="undo">Отменить</button>
+    <button type="button" id="vib" aria-pressed="true">Вибрация</button>
+    <button type="button" id="snd" aria-pressed="false">Звук</button>
+    <button type="button" id="rst">Сбросить</button>
+  </div>
+</main>
+<script>
+(function(){
+var KEY='tespe:v1';
+var D=[
+ {id:'sub',ar:'سُبْحَانَ اللّٰهِ',ru:'Субханаллах',tr:'Пречист Аллах',g:33},
+ {id:'ham',ar:'اَلْحَمْدُ لِلّٰهِ',ru:'Альхамдулиллах',tr:'Хвала Аллаху',g:33},
+ {id:'akb',ar:'اللّٰهُ أَكْبَرُ',ru:'Аллаху акбар',tr:'Аллах велик',g:33},
+ {id:'ast',ar:'أَسْتَغْفِرُ اللّٰهَ',ru:'Астагфируллах',tr:'Прошу прощения у Аллаха',g:100},
+ {id:'lai',ar:'لَا إِلٰهَ إِلَّا اللّٰهُ',ru:'Ля иляха илляллах',tr:'Нет божества, кроме Аллаха',g:100},
+ {id:'free',ar:'',ru:'Свободный счёт',tr:'',g:0}
+];
+var TG=[33,99,100,0];
+var S={cur:'sub',vib:true,d:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.d)S=p;}}catch(e){}
+D.forEach(function(x){var s=S.d[x.id];if(!s)S.d[x.id]={n:0,r:0,t:0,g:x.g};else if(typeof s.g!=='number')s.g=x.g;});
+if(!D.some(function(x){return x.id===S.cur}))S.cur='sub';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function cur(){return D.filter(function(x){return x.id===S.cur})[0];}
+function st(){return S.d[S.cur];}
+function $(i){return document.getElementById(i);}
+var ring=$('ring'),wrap=$('wrap'),NS='http://www.w3.org/2000/svg',STEP=360/33,CX=200,CY=340,R=310;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var defs=el('defs',{},ring);
+var g1=el('radialGradient',{id:'bg',cx:'.35',cy:'.3',r:'.85'},defs);
+el('stop',{offset:'0',style:'stop-color:#fff0c8'},g1);el('stop',{offset:'.5',style:'stop-color:var(--bead)'},g1);el('stop',{offset:'1',style:'stop-color:#6e430b'},g1);
+var g2=el('radialGradient',{id:'ig',cx:'.35',cy:'.3',r:'.85'},defs);
+el('stop',{offset:'0',style:'stop-color:#8fd0b4'},g2);el('stop',{offset:'.55',style:'stop-color:#2c6a55'},g2);el('stop',{offset:'1',style:'stop-color:#1d4a3b'},g2);
+el('circle',{cx:CX,cy:CY,r:R,fill:'none','stroke-width':3,style:'stroke:var(--muted)'},ring);
+var loop=el('g',{id:'loop'},ring),ang=0,hold=false,ht;
+for(var i=0;i<33;i++){var a=-Math.PI/2+i*2*Math.PI/33,bx=CX+R*Math.cos(a),by=CY+R*Math.sin(a),br=i===0?24:20,hx=(bx-br*.32).toFixed(1),hy=(by-br*.38).toFixed(1);el('circle',{cx:bx.toFixed(1),cy:by.toFixed(1),r:br,fill:i===0?'url(#ig)':'url(#bg)'},loop);el('ellipse',{cx:hx,cy:hy,rx:br*.28,ry:br*.18,fill:'#fff','fill-opacity':'.5',transform:'rotate(-35 '+hx+' '+hy+')'},loop);}
+el('circle',{cx:CX,cy:CY-R,r:28,fill:'none','stroke-width':2,'stroke-opacity':'.55',style:'stroke:var(--ink)'},ring);
+function setAng(v,snap){ang=v;if(snap){loop.classList.add('snap');loop.style.transform='rotate('+v+'deg)';void loop.getBoundingClientRect();loop.classList.remove('snap');}else loop.style.transform='rotate('+v+'deg)';}
+function sync(){setAng(-(st().t%33)*STEP,true);}
+function arcUpdate(){var s=st();var f=s.g>0?s.n/s.g:(s.n%33)/33;wrap.style.setProperty('--p',f);}
+var dh=$('dh'),tg=$('tg'),dhB=[],tgB=[];
+D.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x.ru;b.onclick=function(){S.cur=x.id;sync();render();save();};dh.appendChild(b);dhB.push(b);});
+TG.forEach(function(g){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=g?g:'∞';b.setAttribute('aria-label',g?'Цель '+g:'Без цели');b.onclick=function(){var s=st();s.g=g;if(g&&s.n>=g)s.n=s.n%g;render();save();};tg.appendChild(b);tgB.push(b);});
+function buzz(p){if(S.vib&&navigator.vibrate){try{navigator.vibrate(p);}catch(e){}}}
+var AC=null,awake=false,wl=null,wlBusy=false;
+function click(strong){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(strong?600:950,t);o.frequency.exponentialRampToValueAtTime(strong?240:260,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(strong?.4:.25,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.11);}catch(e){}}
+function keepAwake(){if(wl||wlBusy||!navigator.wakeLock)return;wlBusy=true;try{navigator.wakeLock.request('screen').then(function(l){wl=l;wlBusy=false;l.addEventListener('release',function(){wl=null;});}).catch(function(){wlBusy=false;});}catch(e){wlBusy=false;}}
+document.addEventListener('visibilitychange',function(){if(awake&&document.visibilityState==='visible')keepAwake();});
+function flash(){ring.classList.remove('done');void ring.getBoundingClientRect();ring.classList.add('done');}
+function render(){
+ var x=cur(),s=st();
+ $('n').textContent=s.n;
+ $('of').textContent=s.g>0?'из '+s.g:'без цели';
+ if(!hold)arcUpdate();
+ $('ar').textContent=x.ar;$('ar').hidden=!x.ar;
+ $('ru').textContent=x.ru;
+ $('tr').textContent=x.tr;$('tr').hidden=!x.tr;
+ $('r').textContent=s.r;$('t').textContent=s.t;
+ D.forEach(function(d,i){dhB[i].setAttribute('aria-pressed',d.id===S.cur);});
+ TG.forEach(function(g,i){tgB[i].setAttribute('aria-pressed',g===s.g);});
+ $('vib').setAttribute('aria-pressed',!!S.vib);$('snd').setAttribute('aria-pressed',!!S.snd);
+}
+function count(){
+ awake=true;keepAwake();
+ var s=st();s.n++;s.t++;var done=false;
+ if(s.g>0&&s.n>=s.g){s.n=0;s.r++;done=true;buzz([60,50,90]);flash();click(true);}else{buzz(12);click(false);}
+ setAng(ang-STEP);
+ if(!RM&&$('n').animate)$('n').animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:160,easing:'ease-out'});
+ render();
+ if(done){hold=true;wrap.style.setProperty('--p',1);clearTimeout(ht);ht=setTimeout(function(){hold=false;arcUpdate();},500);}
+ save();
+}
+$('tap').onclick=count;
+var topEl=document.querySelector('.top'),sx=null,acc=0;
+topEl.addEventListener('pointerdown',function(e){sx=e.clientX;acc=0;try{topEl.setPointerCapture(e.pointerId);}catch(_){}});
+topEl.addEventListener('pointermove',function(e){if(sx===null)return;acc+=sx-e.clientX;sx=e.clientX;var w=topEl.getBoundingClientRect().width*47/400;while(acc>=w){acc-=w;count();}if(acc<-w)acc=-w;});
+topEl.addEventListener('pointerup',function(){sx=null;});
+topEl.addEventListener('pointercancel',function(){sx=null;});
+$('undo').onclick=function(){var s=st();if(s.n>0){s.n--;s.t--;setAng(ang+STEP);render();save();}};
+if(!navigator.vibrate)$('vib').hidden=true;
+$('vib').onclick=function(){S.vib=!S.vib;buzz(20);render();save();};
+$('snd').onclick=function(){S.snd=!S.snd;click(false);render();save();};
+var rst=$('rst'),armed=false,rt;
+function disarm(){armed=false;rst.textContent='Сбросить';rst.classList.remove('warn');}
+rst.onclick=function(){
+ if(!armed){armed=true;rst.textContent='Точно?';rst.classList.add('warn');rt=setTimeout(disarm,3000);}
+ else{clearTimeout(rt);disarm();var s=st();s.n=0;s.r=0;s.t=0;sync();render();save();}
+};
+sync();render();
+})();
+</script>
+</body>
+</html>
